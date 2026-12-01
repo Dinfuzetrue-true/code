@@ -42,8 +42,12 @@ const PORT = Number(process.env.PORT || 8080);
 const HOST = process.env.HOST || '127.0.0.1';
 const STATE_FILE = process.env.STATE_FILE || path.join(__dirname, 'state.json');
 
+if (!SECRET) {
+  console.error("Variable d'environnement SECRET absente : ajoute SECRET=ta-cle dans la configuration du conteneur.");
+  process.exit(1);
+}
 if (SECRET.length < 8) {
-  console.error('SECRET manquant ou trop court (8 caractères minimum).');
+  console.error(`SECRET trop court (${SECRET.length} caractères, 8 minimum).`);
   process.exit(1);
 }
 
