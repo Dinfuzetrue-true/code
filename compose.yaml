@@ -10,13 +10,5 @@ services:
     volumes:
       - qr-data:/data
 
-  # Servi au public via qr-redirect (/motivation), donc pas de port exposé sur l'hôte.
-  motivation:
-    image: ghcr.io/dinfuzetrue-true/code-motivation:latest
-    build: ./motivation
-    restart: unless-stopped
-    expose:
-      - "8080"
-
 volumes:
   qr-data:

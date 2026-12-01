@@ -1,2 +1,7 @@
 *
 !redirect.js
+!motivation.js
+!package.json
+!package-lock.json
+!public
+!public/**
