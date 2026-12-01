@@ -10,5 +10,12 @@ services:
     volumes:
       - qr-data:/data
 
+  motivation:
+    image: ghcr.io/dinfuzetrue-true/code-motivation:latest
+    build: ./motivation
+    restart: unless-stopped
+    ports:
+      - "25003:8080"
+
 volumes:
   qr-data:
