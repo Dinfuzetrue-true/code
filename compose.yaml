@@ -1,0 +1,14 @@
+services:
+  qr-redirect:
+    image: ghcr.io/dinfuzetrue-true/code:latest
+    build: .
+    restart: unless-stopped
+    environment:
+      SECRET: ${SECRET:?définir SECRET dans .env}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - qr-data:/data
+
+volumes:
+  qr-data:

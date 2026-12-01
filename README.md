@@ -11,7 +11,22 @@
 Le HTTPS est assuré par ton reverse-proxy existant : il doit transmettre `qr.ant3ch.dev` vers `127.0.0.1:8080`.
 Si le proxy tourne sur une autre machine ou dans un conteneur, mets `HOST=0.0.0.0` dans le service.
 
-## Installation sur le VPS (Debian/Ubuntu)
+## Avec Docker
+
+L'image est construite par GitHub Actions à chaque push : `ghcr.io/dinfuzetrue-true/code:latest`.
+
+```bash
+echo "SECRET=ta-cle-secrete" > .env
+docker compose up -d          # écoute sur 127.0.0.1:8080, signe gardé dans le volume qr-data
+```
+
+Ou sans compose :
+
+```bash
+docker run -d --name qr-redirect --restart unless-stopped   -e SECRET=ta-cle-secrete -p 127.0.0.1:8080:8080 -v qr-data:/data   ghcr.io/dinfuzetrue-true/code:latest
+```
+
+## Installation sans Docker (Debian/Ubuntu)
 
 ```bash
 # 1. Node.js 18+
