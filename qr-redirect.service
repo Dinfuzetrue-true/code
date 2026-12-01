@@ -1,0 +1,16 @@
+[Unit]
+Description=Redirection QR Wikipedia (routine magie)
+After=network-online.target
+
+[Service]
+# Remplacer CHANGE_MOI par la même clé que dans les réglages secrets de l'app.
+Environment=SECRET=CHANGE_MOI
+Environment=PORT=8080
+Environment=STATE_FILE=/var/lib/qr-redirect/state.json
+StateDirectory=qr-redirect
+ExecStart=/usr/bin/node /opt/qr-redirect/redirect.js
+Restart=always
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target
