@@ -209,4 +209,10 @@ function handleUpgrade(req, socket, head, url) {
   wss.handleUpgrade(req, socket, head, (ws) => wss.emit('connection', ws, req));
 }
 
-module.exports = { BASE_PATH, isMotivation, handleRequest, handleUpgrade };
+/** Envoie un fond d'écran au téléphone (utilisé par /set : image du signe). */
+function pushWallpaper(image, target = 'both') {
+  log(`Fond d'écran (${target}, ${(image.length / 1024).toFixed(0)} Ko) -> téléphone`);
+  return ask({ type: 'wallpaper', target, size: image.length }, image);
+}
+
+module.exports = { BASE_PATH, isMotivation, handleRequest, handleUpgrade, pushWallpaper };

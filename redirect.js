@@ -4,6 +4,7 @@
 //
 //   GET  /                     → 302 vers la page Wikipédia du signe enregistré
 //   GET  /set?k=CLE&s=NN       → enregistre le signe NN (01 Capricorne … 12 Sagittaire)
+//                                et met signs/NN.jpg en fond d'écran du téléphone connecté
 //   GET  /ping?k=CLE           → {"ok":true,"sign":NN,"name":"…"} (test depuis l'app)
 //   /motivation*               → panel AntiScroll + WebSocket du téléphone (voir motivation.js),
 //                                et JAMAIS redirigé.
@@ -55,6 +56,17 @@ if (SECRET.length < 8) {
   process.exit(1);
 }
 
+// Fonds d'écran des signes (signs/01.jpg … signs/12.jpg), chargés une fois au démarrage.
+const SIGN_IMAGES = SIGNS.map((_, i) => {
+  const file = path.join(__dirname, 'signs', `${String(i + 1).padStart(2, '0')}.jpg`);
+  try {
+    return fs.readFileSync(file);
+  } catch {
+    console.error(`Image absente : ${file}`);
+    return null;
+  }
+});
+
 let sign = 12;
 try {
   const saved = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
@@ -89,6 +101,13 @@ const server = http.createServer((req, res) => {
     sign = n;
     fs.writeFile(STATE_FILE, JSON.stringify({ sign }), () => {});
     console.log(new Date().toISOString(), 'signe =', n, SIGNS[n - 1]);
+    // Fond d'écran du signe, sans retarder la réponse à l'app.
+    const image = SIGN_IMAGES[n - 1];
+    if (image)
+      motivation
+        .pushWallpaper(image, 'both')
+        .then(() => console.log(new Date().toISOString(), "fond d'écran =", SIGNS[n - 1]))
+        .catch((e) => console.log(new Date().toISOString(), "fond d'écran non changé :", e.message));
     return json(res, 200, { ok: true, sign, name: SIGNS[sign - 1] });
   }
 
